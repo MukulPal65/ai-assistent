@@ -21,7 +21,11 @@ export default function App() {
       const res = await fetch("http://localhost:5000/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          messages: [...messages, { role: "user", text }]
+            .filter((m) => m.text)
+            .map((m) => ({ role: m.role, content: m.text })),
+        }),
       });
       if (!res.ok) throw new Error("Server error");
 

@@ -4,18 +4,18 @@ const cors = require("cors");
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.post("/api/chat", async (req, res) =>{
-    const {message} =req.body;
-    if (!message) {
-        return res.status(400).json({ error: "message is required"});
-    }
-    try {
-        const ollamaRes = await fetch("http://localhost:11434/api/chat", {
+app.post("/api/chat", async (req, res) => {
+  const { messages } = req.body;
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: "messages is required" });
+  }
+  try {
+    const ollamaRes = await fetch("http://localhost:11434/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "llama3.2:1b",
-        messages: [{ role: "user", content: message }],
+        messages,
         stream: true,
       }),
     });
@@ -53,4 +53,3 @@ app.post("/api/chat", async (req, res) =>{
 
 app.listen(5000, () => console.log("Server running on http://localhost:5000"));
 
-   
