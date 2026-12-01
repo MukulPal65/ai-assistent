@@ -1,5 +1,13 @@
-.chat { max-width: 700px; margin: 0 auto; padding: 16px; font-family: sans-serif; }
-.messages { display: flex; flex-direction: column; gap: 10px; min-height: 300px; margin-bottom: 16px; }
+.app { display: flex; height: 100vh; font-family: sans-serif; }
+.sidebar { width: 250px; background: #0b3c49; color: white; padding: 12px; overflow-y: auto; }
+.newChat { width: 100%; padding: 10px; margin-bottom: 12px; font-size: 15px; cursor: pointer; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px; border-radius: 6px; cursor: pointer; }
+.sidebar li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar li:hover, .sidebar li.active { background: #0f6e7a; }
+.sidebar li button { background: none; border: none; color: #8fb8b3; cursor: pointer; font-size: 16px; }
+.chat { flex: 1; display: flex; flex-direction: column; padding: 16px; max-width: 800px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.messages { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; margin-bottom: 16px; }
 .msg { padding: 10px 14px; border-radius: 12px; max-width: 80%; white-space: pre-wrap; }
 .msg.user { align-self: flex-end; background: #0f6e7a; color: white; }
 .msg.assistant { align-self: flex-start; background: #eaf2f1; color: #1b2b2f; }
