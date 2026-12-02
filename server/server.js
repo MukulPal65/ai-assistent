@@ -3,17 +3,20 @@ const mongoose = require("mongoose");
 const express = require("express");
 const cors = require("cors");
 const Conversation = require("./models/Conversation");
+const auth = require("./middleware/auth");
 
 const app = express();
 app.use(cors({ exposedHeaders: ["X-Conversation-Id"] }));
 app.use(express.json());
+app.use("/api/auth", require("./routes/auth"));
 
-// List all conversations (newest first)
-app.get("/api/conversations", async (req, res) => {
+// List my conversations (newest first)
+app.get("/api/conversations", auth, async (req, res) => {
   try {
-    const list = await Conversation.find({}, "title updatedAt").sort({
-      updatedAt: -1,
-    });
+    const list = await Conversation.find(
+      { user: req.userId },
+      "title updatedAt"
+    ).sort({ updatedAt: -1 });
     res.json(list);
   } catch (err) {
     console.error(err);
@@ -21,10 +24,13 @@ app.get("/api/conversations", async (req, res) => {
   }
 });
 
-// Get one conversation with all its messages
-app.get("/api/conversations/:id", async (req, res) => {
+// Get one of my conversations
+app.get("/api/conversations/:id", auth, async (req, res) => {
   try {
-    const convo = await Conversation.findById(req.params.id);
+    const convo = await Conversation.findOne({
+      _id: req.params.id,
+      user: req.userId,
+    });
     if (!convo) return res.status(404).json({ error: "Not found" });
     res.json(convo);
   } catch (err) {
@@ -33,10 +39,13 @@ app.get("/api/conversations/:id", async (req, res) => {
   }
 });
 
-// Delete a conversation
-app.delete("/api/conversations/:id", async (req, res) => {
+// Delete one of my conversations
+app.delete("/api/conversations/:id", auth, async (req, res) => {
   try {
-    await Conversation.findByIdAndDelete(req.params.id);
+    await Conversation.findOneAndDelete({
+      _id: req.params.id,
+      user: req.userId,
+    });
     res.json({ ok: true });
   } catch (err) {
     console.error(err);
@@ -44,8 +53,8 @@ app.delete("/api/conversations/:id", async (req, res) => {
   }
 });
 
-// Chat: save the user message, stream the model's reply, save the reply
-app.post("/api/chat", async (req, res) => {
+// Chat: save my message, stream the model's reply, save the reply
+app.post("/api/chat", auth, async (req, res) => {
   const { conversationId, message } = req.body;
   if (!message || !message.trim()) {
     return res.status(400).json({ error: "message is required" });
@@ -54,12 +63,18 @@ app.post("/api/chat", async (req, res) => {
   try {
     let convo;
     if (conversationId) {
-      convo = await Conversation.findById(conversationId);
+      convo = await Conversation.findOne({
+        _id: conversationId,
+        user: req.userId,
+      });
       if (!convo) {
         return res.status(404).json({ error: "Conversation not found" });
       }
     } else {
-      convo = new Conversation({ title: message.trim().slice(0, 40) });
+      convo = new Conversation({
+        user: req.userId,
+        title: message.trim().slice(0, 40),
+      });
     }
     convo.messages.push({ role: "user", content: message.trim() });
     await convo.save();
@@ -80,10 +95,10 @@ app.post("/api/chat", async (req, res) => {
     });
 
     if (!ollamaRes.ok) {
-  const detail = await ollamaRes.text();
-  console.error("Ollama error:", ollamaRes.status, detail);
-  return res.status(502).json({ error: "Ollama returned an error", detail });
-}
+      const detail = await ollamaRes.text();
+      console.error("Ollama error:", ollamaRes.status, detail);
+      return res.status(502).json({ error: "Ollama returned an error" });
+    }
 
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("X-Conversation-Id", convo._id.toString());

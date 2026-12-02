@@ -14,3 +14,17 @@
 .inputRow { display: flex; gap: 8px; }
 .inputRow input { flex: 1; padding: 10px; font-size: 16px; }
 .inputRow button { padding: 10px 18px; font-size: 16px; }
+.sidebar { display: flex; flex-direction: column; }
+.sidebar ul { flex: 1; overflow-y: auto; }
+.account { border-top: 1px solid #0f6e7a; padding-top: 10px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #8fb8b3; }
+.account button { padding: 8px; cursor: pointer; }
+.loginWrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #eaf2f1; font-family: sans-serif; }
+.loginBox { background: white; padding: 28px; border-radius: 12px; width: 320px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+.loginBox h1 { margin: 0; font-size: 24px; color: #0b3c49; }
+.loginBox h2 { margin: 0; font-size: 18px; color: #1b2b2f; }
+.loginBox input { padding: 10px; font-size: 16px; }
+.loginBox button { padding: 10px; font-size: 16px; cursor: pointer; background: #0f6e7a; color: white; border: none; border-radius: 6px; }
+.loginBox .error { margin: 0; color: #c8553d; font-size: 14px; }
+.loginBox .switch { margin: 0; font-size: 14px; }
+.loginBox .switch span { color: #0f6e7a; cursor: pointer; text-decoration: underline; }
