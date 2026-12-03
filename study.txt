@@ -1,0 +1,27 @@
+DATABASE MANAGEMENT SYSTEM (DBMS) – STUDY NOTES
+
+A Database Management System (DBMS) is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. It provides an interface between the database and its users or applications. Examples of DBMS software include MySQL, Oracle Database, PostgreSQL, Microsoft SQL Server, and MongoDB.
+
+A database is an organized collection of related data. For example, a college database may contain information about students, teachers, courses, attendance, examination results, and fees. Instead of maintaining separate files for every activity, a DBMS allows all related information to be stored and managed systematically.
+
+The main objective of a DBMS is to make data management easier, faster, more secure, and more reliable. It reduces data redundancy, maintains data consistency, provides data security, and allows multiple users to access information simultaneously.
+
+COMPONENTS OF DBMS
+
+A DBMS consists of several important components. The hardware includes computers, storage devices, and networking equipment used to store and process data. The software includes the DBMS application, operating system, and other supporting programs. Data is the most important component because it contains the actual information stored in the database. Procedures define the rules and instructions for using and managing the database. Database users include database administrators, application programmers, and end users.
+
+ADVANTAGES OF DBMS
+
+One major advantage of a DBMS is the reduction of data redundancy. Data redundancy occurs when the same information is stored in multiple locations. A DBMS minimizes unnecessary duplication and helps maintain consistency. Another advantage is data security. Database administrators can assign different permissions to users so that only authorized individuals can access or modify particular information.
+
+A DBMS also provides data backup and recovery facilities. If a system failure occurs, the database can be restored using backup copies and recovery mechanisms. It supports concurrent access, allowing multiple users to work with the same database at the same time. It also provides data integrity, ensuring that stored information remains accurate and valid.
+
+DATABASE MODELS
+
+A database model defines how data is organized and stored. The hierarchical model organizes data in a tree-like structure. The network model allows records to have multiple relationships. The relational model stores data in tables consisting of rows and columns. The object-oriented model represents information using objects and classes. The relational database model is widely used because it provides a simple and structured way to manage information.
+
+SQL stands for Structured Query Language. It is used to communicate with relational databases. SQL commands are divided into different categories, including Data Definition Language, Data Manipulation Language, Data Control Language, and Transaction Control Language.
+
+CONCLUSION
+
+A Database Management System plays an important role in modern information technology. It is used in banking systems, educational institutions, hospitals, e-commerce websites, railway reservation systems, and many other applications. By providing efficient storage, security, consistency, and data retrieval, a DBMS helps organizations manage large amounts of information effectively.
