@@ -1,0 +1,24 @@
+﻿question,in_notes,refused,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a DBMS?,True,False,True,16,@400(0.794) @0(0.793) @800(0.745),"A DBMS is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently, providing an interface between the database and its users or applications. [1]",,
+Give examples of DBMS software.,True,False,True,19,@0(0.825) @3200(0.714) @800(0.708),"[1] [1]
+A DBMS is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. Examples of DBMS software include MySQL, Oracle Database, PostgreSQL, Microsoft SQL Server, and MongoDB.
+
+[2] [2]
+A database is an organized collection of related data. For example, a college database may contain information about students, hospitals, e-commerce websites, railway reservation systems, and many other applications.
+
+[3] [3]
+A DBMS consists of several important components. The hardware includes computers, storage devices, and networking equipment used to store and process data. The software includes the DBMS application, operating system, and other supporting programs.",,
+What are the components of a DBMS?,True,False,True,14,@800(0.856) @400(0.741) @0(0.737),"1. A DBMS consists of several important components, including hardware, software, and data.
+2. The main objective of a DBMS is to make data management easier, faster, more secure, and more reliable.
+3. A DBMS provides an interface between the database and its users or applications.",,
+What is data redundancy?,True,False,True,8,@1200(0.68) @1600(0.648) @800(0.633),Data redundancy occurs when the same information is stored in multiple locations. [1],,
+Which database models are there?,True,False,True,8,@2000(0.818) @2400(0.772) @0(0.701),"There are three database models: hierarchical, network, and relational. [1]",,
+What does SQL stand for?,True,False,True,8,@2800(0.699) @2400(0.65) @0(0.6),SQL stands for Structured Query Language. [1],,
+What are the categories of SQL commands?,True,False,True,8,@2800(0.738) @2400(0.648) @800(0.596),"1. Data Definition Language, Data Manipulation Language, Data Control Language, and Transaction Control Language [1]
+2. Network model, relational model, object-oriented model, and relational database model [2]
+3. Structured Query Language [3]",,
+Where is a DBMS used?,True,False,True,5,@0(0.784) @400(0.776) @3200(0.758),[1] [2] [3],,
+What is normalization?,False,True,True,1,,Not in my notes.,,
+What is a primary key?,False,True,True,1,,Not in my notes.,,
+Explain the ACID properties.,False,True,True,1,,Not in my notes.,,
+Who invented the relational model?,False,False,False,6,@2400(0.689) @2000(0.665) @2800(0.576),[1] [2] [3],,
