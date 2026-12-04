@@ -28,3 +28,13 @@
 .loginBox .error { margin: 0; color: #c8553d; font-size: 14px; }
 .loginBox .switch { margin: 0; font-size: 14px; }
 .loginBox .switch span { color: #0f6e7a; cursor: pointer; text-decoration: underline; }
+.sideTitle { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8fb8b3; }
+.uploadBtn { display: block; text-align: center; padding: 8px; border: 1px dashed #8fb8b3; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.uploadBtn.disabled { opacity: 0.6; cursor: wait; }
+.uploadError { color: #f2a541; font-size: 13px; margin-top: 6px; }
+.sidebar .noteList { flex: none; max-height: 120px; overflow-y: auto; margin-top: 8px; }
+.sidebar .noteList li.empty { color: #8fb8b3; font-size: 13px; cursor: default; }
+.sidebar .noteList li.empty:hover { background: none; }
+.notesToggle { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; }
+.sources { margin-top: 8px; padding-top: 6px; border-top: 1px solid #c5d6d3; font-size: 12px; color: #4a5d62; }
+.sourcesLabel { font-weight: bold; margin-bottom: 2px; }
