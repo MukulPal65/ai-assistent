@@ -1,9 +1,20 @@
 const mongoose = require("mongoose");
 
+const sourceSchema = new mongoose.Schema(
+  {
+    n: Number,
+    source: String,
+    start: Number,
+    score: Number,
+  },
+  { _id: false }
+);
+
 const messageSchema = new mongoose.Schema(
   {
     role: { type: String, enum: ["user", "assistant"], required: true },
     content: { type: String, required: true },
+    sources: [sourceSchema],
   },
   { timestamps: true }
 );
