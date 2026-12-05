@@ -1,0 +1,27 @@
+﻿question,in_notes,refused,no_answer,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a DBMS?,True,False,False,True,6,@706(0.796) @0(0.791) @3044(0.744),"A DBMS is a software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. [1]",,
+Give examples of DBMS software.,True,False,False,True,15,@0(0.816) @706(0.721) @3044(0.716),"1. [1] (study.txt, position 0)
+2. [2] (study.txt, position 706)
+3. [3] (study.txt, position 3044)
+
+Not in my notes.",,
+What are the components of a DBMS?,True,False,False,True,8,@706(0.851) @0(0.735) @3044(0.702),"1. The hardware includes computers, storage devices, and networking equipment used to store and process data. [1]
+2. The software includes the DBMS application, operating system, and other supporting programs. [2]
+3. Data is the most important component because it contains the actual information stored in the database. [2]",,
+What is data redundancy?,True,False,False,True,14,@1505(0.629) @706(0.57) @2296(0.558),[1] Data redundancy occurs when the same information is stored in multiple locations. [2] A DBMS minimizes unnecessary duplication and helps maintain consistency. [3] Data redundancy is a major advantage of a DBMS.,,
+Which database models are there?,True,False,False,True,17,@2296(0.825) @0(0.692) @3044(0.691),"The hierarchical model is one of the database models that organizes data in a tree-like structure [1]. 
+The relational model is another type of database model that stores data in tables consisting of rows and columns [2]. 
+The object-oriented model represents information using objects and classes, which is a type of database model [3].",,
+What does SQL stand for?,True,False,False,True,7,@2296(0.67) @3044(0.606) @0(0.601),SQL stands for Structured Query Language. [1],,
+What are the categories of SQL commands?,True,False,False,True,17,@2296(0.674) @706(0.623) @0(0.595),"The categories of SQL commands include Data Definition Language, Data Manipulation Language, Data Control Language, and Transaction Control Language [1]. 
+These categories are used to manage and control the database, allowing users to create, modify, and delete data as needed [2]. 
+The specific functions of each category can vary depending on the type of database being used, such as relational databases or NoSQL databases [3].",,
+Where is a DBMS used?,True,False,False,True,8,@3044(0.784) @0(0.782) @706(0.781),"A DBMS is used in various applications such as banking systems, educational institutions, hospitals, e-commerce websites, railway reservation systems, and many other organizations [1]. [2] [3].",,
+What is normalization?,False,True,False,True,1,,Not in my notes.,,
+What is a primary key?,False,True,False,True,1,,Not in my notes.,,
+Explain the ACID properties.,False,True,False,True,1,,Not in my notes.,,
+Who invented the relational model?,False,False,False,False,12,@2296(0.697) @706(0.566) @0(0.564),"The relational model was not invented by a single person, but rather it evolved over time through the contributions of many researchers and developers. [1]
+
+The relational model is often attributed to Edgar F. Codd, who is considered the ""father of relational databases."" [2]
+
+The relational model was further developed and refined by other researchers, including Donald Chamberlin and Raymond Boyce, who published a paper on the relational model in 1970. [3]",,

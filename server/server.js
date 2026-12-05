@@ -6,6 +6,7 @@ const Conversation = require("./models/Conversation");
 const Chunk = require("./models/Chunk");
 const auth = require("./middleware/auth");
 const { embed, cosine } = require("./utils/rag");
+const { answerFromNotes } = require("./utils/answer");
 
 // Below this similarity score we say "Not in my notes." Tune it by testing.
 const MIN_SCORE = 0.5;
@@ -25,6 +26,26 @@ app.use(
 app.use(express.json());
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/notes", require("./routes/notes"));
+
+// Ask the model for a complete reply (no streaming)
+async function askOllama(messages) {
+  const res = await fetch("http://localhost:11434/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "llama3.2:1b",
+      messages,
+      stream: false,
+      options: { num_ctx: 2048, temperature: 0.2 },
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(`Ollama ${res.status}: ${detail}`);
+  }
+  const data = await res.json();
+  return (data.message && data.message.content) || "";
+}
 
 async function findSources(userId, question) {
   const [qvec] = await embed([question]);
@@ -116,7 +137,6 @@ app.post("/api/chat", auth, async (req, res) => {
     }));
 
     let ollamaMessages = history;
-    let sources = [];
 
     if (useNotes) {
       let found;
@@ -141,13 +161,12 @@ app.post("/api/chat", auth, async (req, res) => {
         return res.end(reply);
       }
 
-      sources = found.map((s, i) => ({
+      const sources = found.map((s, i) => ({
         n: i + 1,
         source: s.source,
         start: s.start,
         score: Number(s.score.toFixed(3)),
       }));
-      res.setHeader("X-Sources", encodeURIComponent(JSON.stringify(sources)));
 
       const block = found
         .map((s, i) => `[${i + 1}] (${s.source}, position ${s.start})\n${s.text}`)
@@ -158,8 +177,34 @@ app.post("/api/chat", auth, async (req, res) => {
         ...earlier,
         { role: "user", content: `SOURCES:\n${block}\n\nQUESTION: ${question}` },
       ];
+
+      // Notes mode: get the whole reply first, so we can check it
+      let result;
+      try {
+        result = await answerFromNotes(askOllama, ollamaMessages);
+      } catch (err) {
+        console.error("Ollama error:", err.message);
+        res.removeHeader("X-Sources");
+        res.removeHeader("Content-Type");
+        return res.status(502).json({ error: "Ollama returned an error" });
+      }
+      console.log("answer kind:", result.kind);
+
+      const finalSources = result.kind === "refusal" ? [] : sources;
+      res.setHeader(
+        "X-Sources",
+        encodeURIComponent(JSON.stringify(finalSources))
+      );
+      convo.messages.push({
+        role: "assistant",
+        content: result.text,
+        sources: finalSources,
+      });
+      await convo.save();
+      return res.end(result.text);
     }
 
+    // Normal chat (no notes): stream the reply as before
     const ollamaRes = await fetch("http://localhost:11434/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -174,8 +219,6 @@ app.post("/api/chat", auth, async (req, res) => {
     if (!ollamaRes.ok) {
       const detail = await ollamaRes.text();
       console.error("Ollama error:", ollamaRes.status, detail);
-      res.removeHeader("X-Sources");
-      res.removeHeader("Content-Type");
       return res.status(502).json({ error: "Ollama returned an error" });
     }
 
@@ -200,7 +243,7 @@ app.post("/api/chat", auth, async (req, res) => {
     }
 
     if (reply) {
-      convo.messages.push({ role: "assistant", content: reply, sources });
+      convo.messages.push({ role: "assistant", content: reply });
       await convo.save();
     }
     res.end();
