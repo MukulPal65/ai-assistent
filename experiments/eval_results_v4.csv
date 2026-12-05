@@ -1,0 +1,27 @@
+﻿question,in_notes,refused,no_answer,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a DBMS?,True,False,False,True,15,@706(0.796) @0(0.791) @3044(0.744),"A DBMS is a software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. [1]",,
+Give examples of DBMS software.,True,False,False,True,17,@0(0.816) @706(0.721) @3044(0.716),"1. A Database Management System (DBMS) is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently [1].
+2. Examples of DBMS software include MySQL, Oracle Database, PostgreSQL, Microsoft SQL Server, and MongoDB [2].
+3. By providing efficient storage, security, consistency, and data retrieval, a DBMS helps organizations manage large amounts of information effectively [3].",,
+What are the components of a DBMS?,True,False,False,True,8,@706(0.851) @0(0.735) @3044(0.702),"1. The hardware includes computers, storage devices, and networking equipment used to store and process data.
+2. The software includes the DBMS application, operating system, and other supporting programs.
+3. Data is the most important component because it contains the actual information stored in the database.",,
+What is data redundancy?,True,False,False,True,14,@1505(0.629) @706(0.57) @2296(0.558),[1] Data redundancy occurs when the same information is stored in multiple locations. [2] A DBMS minimizes unnecessary duplication and helps maintain consistency. [3] Data redundancy is a major advantage of a DBMS.,,
+Which database models are there?,True,False,False,True,14,@2296(0.825) @0(0.692) @3044(0.691),"1. A database model defines how data is organized and stored. [1]
+2. A database is an organized collection of related data. [2]
+3. A database management system plays an important role in modern information technology. [3]",,
+What does SQL stand for?,True,False,False,True,5,@2296(0.67) @3044(0.606) @0(0.601),SQL stands for Structured Query Language. [1],,
+What are the categories of SQL commands?,True,False,False,True,16,@2296(0.674) @706(0.623) @0(0.595),"1. SQL commands are divided into different categories, including Data Definition Language, Data Manipulation Language, Data Control Language, and Transaction Control Language. [1]
+2. The main objective of a DBMS is to make data management easier, faster, more secure, and more reliable. [2]
+3. Procedures define the rules and instructions for using and managing the database. [3]",,
+Where is a DBMS used?,True,False,False,True,18,@3044(0.784) @0(0.782) @706(0.781),"[1] [1]
+The DBMS is used in banking systems, educational institutions, hospitals, e-commerce websites, railway reservation systems, and many other applications. [1]
+[2] [2]
+A DBMS is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. [2]
+[3] [3]
+A DBMS consists of several important components, including hardware, software, and data, and its main objective is to make data management easier, faster, more secure, and more reliable. [3]",,
+What is normalization?,False,True,False,True,1,,Not in my notes.,,
+What is a primary key?,False,True,False,True,1,,Not in my notes.,,
+Explain the ACID properties.,False,True,False,True,1,,Not in my notes.,,
+Who invented the relational model?,False,False,False,False,4,@2296(0.697) @706(0.566) @0(0.564),"[1] [1]
+The relational model was invented by Edgar F. Codd [1].",,

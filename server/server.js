@@ -188,7 +188,7 @@ app.post("/api/chat", auth, async (req, res) => {
         res.removeHeader("Content-Type");
         return res.status(502).json({ error: "Ollama returned an error" });
       }
-      console.log("answer kind:", result.kind);
+      console.log("answer kind:", result.kind, "| retried:", result.retried);
 
       const finalSources = result.kind === "refusal" ? [] : sources;
       res.setHeader(

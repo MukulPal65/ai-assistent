@@ -1,6 +1,6 @@
 # Project Progress: Trustworthy AI Study Assistant
 
-Last updated: December 4, 2026
+Last updated: December 5, 2026 (end of Day 7)
 
 ## What we are building
 
@@ -17,6 +17,7 @@ Planned features: cited answers, honest refusals, Learn mode (quizzes and flashc
 - **AI experiments:** Python scripts in `experiments/`, run with the project's virtual environment
 - **Heavier experiments (PyTorch):** Google Colab, not the laptop
 - **Secrets:** never committed. They live in `server/.env`, which is ignored by Git
+- **Chunking:** by paragraph (max 800 characters), with headings attached to the paragraph that follows them
 
 ## What is done
 
@@ -25,19 +26,47 @@ Planned features: cited answers, honest refusals, Learn mode (quizzes and flashc
 | Chat page with streaming replies from the local model | Done |
 | Conversations saved in MongoDB Atlas, with a chat list (open, delete) | Done |
 | Accounts: register, login, JWT tokens, each user sees only their own chats | Done |
-| Tokenizer experiment (character level) and BPE merges | Done |
-| Bigram language model with loss | Done |
-| Attention from scratch in plain Python (PyTorch version in Colab) | Done |
-| Embeddings and semantic search over text | Done |
-| Chunking and an index saved as JSON (`rag_index.py`) | Done |
-| RAG answers with sources, run on DBMS study notes (`rag_answer.py`) | Works, with memory limits |
+| Tokenizer, BPE, bigram model, attention (experiments) | Done |
+| Embeddings, chunking and RAG in Python (`rag_index.py`, `rag_answer.py`) | Done |
+| Notes upload (.txt, .md) with chunking, embeddings and search on the server | Done |
+| Chat answers from the user's notes, with sources shown under each answer | Done |
+| "Not in my notes" refusal below a similarity threshold (`MIN_SCORE = 0.5`) | Done |
+| Guard against empty replies such as "[1] [2] [3]" (one retry, then a plain message) | Done |
+| Evaluation script (`experiments/eval_run.py`) and four graded runs | Done |
+
+## Evaluation results (DBMS study notes, 8 answerable and 4 unanswerable questions)
+
+Graded by hand, one run per version. The small model gives different answers on different runs, so treat these as signals, not final numbers. Question 3 is excluded until its full answer is checked.
+
+| Measure | v1 | v2 | v3 | v4 |
+|---|---|---|---|---|
+| Right chunk in the top 3 (of 8) | 6 | 8 | 8 | 8 |
+| Answer gives the right part of the answer (of 8) | 3 | 3 | 3 | 5 |
+| Cited passage really supports its sentence (of 8) | 1 | 2 | 2 | 3 |
+| Empty or junk answers on answerable questions | 1 | 3 | 1 | 0 |
+| Unanswerable questions correctly refused (of 4) | 3 | 3 | 3 | 3 |
+
+What changed between versions:
+
+- **v1:** fixed 500-character chunks that overlap
+- **v2:** paragraph-based chunking (retrieval improved from 6 to 8 of 8)
+- **v3:** the server reads the whole reply first and retries once if it is empty
+- **v4:** cleaner retry instruction and cleanup of copied source headers and stray markers
+
+Findings:
+
+- Retrieval is no longer the main problem. The small model is.
+- The model treats `[1] [2] [3]` as slots to fill, so it often writes one sentence per source, even when a source is unrelated, and puts the wrong number on a sentence.
+- "Who invented the relational model?" was answered from the model's own memory in every run, with a made-up citation. A similarity threshold cannot fix this: its score (0.697) sits inside the range of the answerable questions (0.629 to 0.851).
+- Some answers contradict the notes (for example, "redundancy is a major advantage").
 
 ## What is NOT done yet
 
-- A written evaluation baseline (a table of questions, right or wrong answers, and whether citations were correct)
-- RAG inside the website (upload notes in the page and chat with citations)
+- A citation checker in code (planned for Day 8, described below)
+- PDF upload
 - Quizzes and flashcards (Learn mode)
 - Student memory (weak topics)
+- A larger evaluation set (100 or more questions) and repeated runs per question
 - Deployment
 
 ## Project layout
@@ -45,19 +74,22 @@ Planned features: cited answers, honest refusals, Learn mode (quizzes and flashc
 ```
 ai-assistant/
   client/        React app (Vite)
-  server/        Express API, models, routes, middleware
+  server/        Express API, models, routes, middleware, utils
     .env         NOT in Git (database address and secret key)
+    utils/rag.js       chunking, embeddings, cosine similarity
+    utils/answer.js    checks and cleans the model's reply
   experiments/   Python scripts: tokenizer, bpe, bigram, attention,
-                 embed_search, rag_index, rag_answer
-  study.txt      sample notes used to test RAG
+                 embed_search, rag_index, rag_answer, eval_run
+                 and the saved results eval_results_v1..v4.csv
+  study.txt      sample notes (DBMS) used to test RAG
 ```
 
 ## How to run
 
 1. Start **Ollama** (from the Start menu).
 2. Server: `cd server`, then `node server.js`. Expected: `MongoDB connected`.
-3. Website: `cd client`, then `npm run dev`. If Vite complains about a lock, use `npm run dev -- --bypass-lock`.
-4. Python experiments: from the project folder, `.venv\Scripts\python.exe experiments\<file>.py`.
+3. Website: `cd client`, then `npm run dev` (use `npm run dev -- --bypass-lock` if Vite complains about a lock).
+4. Evaluation: from the project folder, `.venv\Scripts\python.exe experiments\eval_run.py`. Rename `eval_results.csv` afterwards so the next run does not overwrite it.
 
 ## Setup for a new teammate
 
@@ -66,32 +98,36 @@ ai-assistant/
 3. Create `server/.env` with `MONGODB_URI` and `JWT_SECRET`. Get the values privately from the project owner. Never paste them in chat or commit them.
 4. Install Ollama, then run `ollama pull llama3.2:1b` and `ollama pull nomic-embed-text`.
 5. Python: create a virtual environment (`python -m venv .venv`), activate it, and run `pip install requests`.
-6. Before every work session, run `git pull`.
+6. Create a test account and a `server/register.json` file with its email and password (ignored by Git) so the evaluation script can log in.
+7. Before every work session, run `git pull`.
 
 ## Known issues
 
-- **Ollama out-of-memory errors** on 8 GB RAM when the browser, servers and models are open together. Fixes that worked: closing other programs, `"options": {"num_ctx": 2048}` in the chat request, and `"keep_alive": 0` in the embedding request.
-- Fixed-size chunks can start or end in the middle of a word.
-- The 1B model sometimes ignores citation rules. Our code prints the sources itself, so the source list is trustworthy even when the model's wording is not.
+- **Ollama out-of-memory errors** on 8 GB RAM when a browser, VS Code and the models are open together. Close Chrome, Edge and VS Code before running the evaluation. Settings that help: `num_ctx: 2048` in chat requests and `keep_alive: 0` in embedding requests.
+- Notes mode no longer streams: the server waits for the full reply so it can check it. Normal chat still streams.
+- The cleanup step can remove a legitimate second citation such as the `[3]` in `[2] [3]`.
+- Very short real answers (under 15 letters) trigger one retry.
 - `localhost` sometimes refuses connections on the development laptop. `127.0.0.1` is the fallback.
 
 ## Security notes
 
-- A database password was shared in a chat during setup and should be reset. Check that it has been rotated.
-- `.env` and `register.json` must stay out of Git. Check `git status` before every `git add .`.
+- A database password was shared in a chat during setup. Check that it has been changed in Atlas and in `server/.env`.
+- `.env`, `register.json` and the other test JSON files must stay out of Git. Check `git status` before every `git add .`.
 - There is no rate limiting yet.
+- Only `.txt` and `.md` uploads are accepted, up to 1 MB and 200 chunks.
 
 ## Next steps (suggested order)
 
-1. Record a written baseline: 10 or more questions on the DBMS notes, with answer and citation correctness.
-2. Add document upload and the RAG pipeline to the Express server, using MongoDB for chunks.
-3. Show sources under each answer in the React page.
-4. Build quizzes and flashcards from the same retrieved chunks.
+1. **Citation checker (Day 8).** Ask the model for a plain answer with no `[n]` markers. The server then matches each sentence against the retrieved chunks, adds the correct `[n]`, and drops sentences that no chunk supports. If nothing is left, answer "Not in my notes." Limitation: a word-overlap check cannot catch a sentence that reverses the meaning of the notes.
+2. Re-run the evaluation (v5), ideally three times per question.
+3. PDF upload.
+4. Quizzes and flashcards from the same retrieved chunks.
 5. Build a 100-question evaluation set from real course notes.
+6. Later: transcripts (.srt, .vtt) with time-based citations, then speech-to-text.
 
 ## Suggested split from December 17
 
 - **Owner of the website:** `client/` and `server/` (accounts, upload, chat page)
-- **Partner:** `experiments/`, the evaluation question set, and testing the notes with real students
+- **Partner:** `experiments/`, the evaluation question set, and testing with real students
 
 Swap roles every month or two, so both of you understand the whole system.
