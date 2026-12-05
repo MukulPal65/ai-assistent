@@ -1,12 +1,13 @@
+const { checkAnswer } = require("./citations");
+
 const FALLBACK =
   "I found passages that may be related, but I could not write a reliable " +
   "answer from them. Please read the sources below.";
 
 const RETRY_NOTE =
-  "\n\nAnswer using only the numbered sources. Copy the relevant wording " +
-  "from them. Write complete sentences and end each sentence with the " +
-  "source number in square brackets. If the sources do not answer the " +
-  "question, reply exactly: Not in my notes.";
+  "\n\nAnswer using only the reference text. Copy the relevant wording " +
+  "from it and write complete sentences. If the reference text does not " +
+  "answer the question, reply exactly: Not in my notes.";
 
 function isRefusal(text) {
   return /^\s*not in my notes/i.test(text || "");
@@ -15,13 +16,11 @@ function isRefusal(text) {
 // Remove common junk that the small model adds to its replies
 function cleanReply(text) {
   let t = text || "";
-  // 1. source headers copied from the prompt, e.g. (study.txt, position 706)
+  // source headers copied from the prompt, e.g. (study.txt, position 706)
   t = t.replace(/\([^)]*,\s*position\s+\d+\)/gi, "");
-  // 2. "Not in my notes." written after or inside an answer
+  // "Not in my notes." written after or inside an answer
   t = t.replace(/not in my notes\.?/gi, "");
-  // 3. stray marker groups after the last citation, e.g. "[1]. [2] [3]."
-  t = t.replace(/(\[\d+\]\.?)\s*(?:\[\d+\]\s*)+\.?\s*$/, "$1");
-  // 4. tidy spaces
+  // tidy spaces
   return t.replace(/[ \t]+/g, " ").replace(/\s+\n/g, "\n").trim();
 }
 
@@ -33,17 +32,25 @@ function isEmptyAnswer(text) {
   return letters.length < 15;
 }
 
-// Returns a result object, or null if the reply is not usable
-function judge(raw) {
+// Judge one reply: refusal, empty, unsupported, or a checked answer
+function judge(raw, chunks) {
   if (isRefusal(raw)) return { kind: "refusal", text: "Not in my notes." };
   const cleaned = cleanReply(raw);
-  if (!isEmptyAnswer(cleaned)) return { kind: "answer", text: cleaned };
-  return null;
+  if (isEmptyAnswer(cleaned)) return { kind: "empty" };
+  const checked = checkAnswer(cleaned, chunks);
+  if (checked.kept.length === 0) return { kind: "unsupported" };
+  return {
+    kind: "answer",
+    text: checked.answer,
+    dropped: checked.dropped.length,
+  };
 }
 
-async function answerFromNotes(ask, messages) {
-  const first = judge(((await ask(messages)) || "").trim());
-  if (first) return { ...first, retried: false };
+async function answerFromNotes(ask, messages, chunks) {
+  const first = judge(((await ask(messages)) || "").trim(), chunks);
+  if (first.kind === "answer" || first.kind === "refusal") {
+    return { ...first, retried: false };
+  }
 
   // One retry with a stricter instruction
   const last = messages[messages.length - 1];
@@ -51,9 +58,15 @@ async function answerFromNotes(ask, messages) {
     ...messages.slice(0, -1),
     { role: "user", content: last.content + RETRY_NOTE },
   ];
-  const second = judge(((await ask(retryMessages)) || "").trim());
-  if (second) return { ...second, retried: true };
+  const second = judge(((await ask(retryMessages)) || "").trim(), chunks);
+  if (second.kind === "answer" || second.kind === "refusal") {
+    return { ...second, retried: true };
+  }
 
+  // The model wrote something, but no sentence is supported by the notes
+  if (first.kind === "unsupported" || second.kind === "unsupported") {
+    return { kind: "unsupported", text: "Not in my notes.", retried: true };
+  }
   return { kind: "failed", text: FALLBACK, retried: true };
 }
 
