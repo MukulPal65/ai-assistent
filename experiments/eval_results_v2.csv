@@ -1,0 +1,21 @@
+﻿question,in_notes,refused,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a DBMS?,True,False,True,12,@706(0.796) @0(0.791) @3044(0.744),"A DBMS is a software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. [1]",,
+Give examples of DBMS software.,True,False,True,10,@0(0.816) @706(0.721) @3044(0.716),"[1] [1]
+[2] [2]
+[3] [3]",,
+What are the components of a DBMS?,True,False,True,7,@706(0.851) @0(0.735) @3044(0.702),"1. The hardware includes computers, storage devices, and networking equipment used to store and process data.
+2. The software includes the DBMS application, operating system, and other supporting programs.
+3. Data is the most important component because it contains the actual information stored in the database.",,
+What is data redundancy?,True,False,True,3,@1505(0.629) @706(0.57) @2296(0.558),Data redundancy occurs when the same information is stored in multiple locations. [1],,
+Which database models are there?,True,False,True,14,@2296(0.825) @0(0.692) @3044(0.691),"1. The hierarchical model organizes data in a tree-like structure. [1]
+2. The relational model stores data in tables consisting of rows and columns. [2]
+3. The relational database model is widely used because it provides a simple and structured way to manage information. [2]",,
+What does SQL stand for?,True,False,True,7,@2296(0.67) @3044(0.606) @0(0.601),SQL stands for Structured Query Language. [1],,
+What are the categories of SQL commands?,True,False,True,9,@2296(0.674) @706(0.623) @0(0.595),[1] [2] [3],,
+Where is a DBMS used?,True,False,True,10,@3044(0.784) @0(0.782) @706(0.781),"[1] [1]
+[2] [2]
+[3] [3]",,
+What is normalization?,False,True,True,1,,Not in my notes.,,
+What is a primary key?,False,True,True,1,,Not in my notes.,,
+Explain the ACID properties.,False,True,True,1,,Not in my notes.,,
+Who invented the relational model?,False,False,False,2,@2296(0.697) @706(0.566) @0(0.564),[1] [2] [3],,
