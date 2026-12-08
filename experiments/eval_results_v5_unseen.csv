@@ -1,0 +1,13 @@
+﻿question,in_notes,refused,no_answer,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a database?,True,False,False,True,29,@2296(0.732) @3044(0.727) @0(0.68),A database is an organized collection of related data. [3],,
+What is the main objective of a DBMS?,True,False,False,True,18,@706(0.838) @1505(0.714) @0(0.714),"The main objective of a DBMS is to make data management easier, faster, more secure, and more reliable. [1]",,
+How does a DBMS provide data security?,True,False,False,True,12,@706(0.804) @1505(0.781) @3044(0.738),"A DBMS provides data security through procedures that define the rules and instructions for using and managing the database, allowing database administrators to assign different permissions to users so that only authorized individuals can access or modify particular information. [2]",,
+What happens if the system fails?,True,True,False,False,3,,Not in my notes.,,
+What is concurrent access?,True,True,False,False,3,,Not in my notes.,,
+What is the hierarchical model?,True,False,False,True,13,@2296(0.646) @0(0.482) @706(0.471),The hierarchical model organizes data in a tree-like structure. [1],,
+Why is the relational model widely used?,True,False,False,True,12,@2296(0.746) @3044(0.675) @1505(0.64),The relational model is widely used because it provides a simple and structured way to manage information. [1],,
+What is data integrity?,True,False,False,True,8,@706(0.591) @1505(0.557) @2296(0.548),Data integrity refers to the condition that the data stored in a database remains accurate and valid. [2],,
+What is a foreign key?,False,True,False,True,2,,Not in my notes.,,
+What is SQL injection?,False,False,False,False,7,@2296(0.573) @0(0.55) @706(0.544),"SQL stands for Structured Query Language. [1] It is used to communicate with relational databases. [1] SQL commands are divided into different categories, including Data Definition Language, Data Manipulation Language, Data Control Language, and Transaction Control Language. [1]",,
+What is a database index?,False,False,False,False,18,@3044(0.667) @2296(0.653) @706(0.633),It is a data structure that is used to speed up data retrieval and manipulation. [2],,
+Who created SQL?,False,True,False,True,3,,Not in my notes.,,

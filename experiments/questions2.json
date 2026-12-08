@@ -1,0 +1,14 @@
+[
+  {"q": "What is a database?", "in_notes": true},
+  {"q": "What is the main objective of a DBMS?", "in_notes": true},
+  {"q": "How does a DBMS provide data security?", "in_notes": true},
+  {"q": "What happens if the system fails?", "in_notes": true},
+  {"q": "What is concurrent access?", "in_notes": true},
+  {"q": "What is the hierarchical model?", "in_notes": true},
+  {"q": "Why is the relational model widely used?", "in_notes": true},
+  {"q": "What is data integrity?", "in_notes": true},
+  {"q": "What is a foreign key?", "in_notes": false},
+  {"q": "What is SQL injection?", "in_notes": false},
+  {"q": "What is a database index?", "in_notes": false},
+  {"q": "Who created SQL?", "in_notes": false}
+]
