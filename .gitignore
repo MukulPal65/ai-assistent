@@ -8,3 +8,5 @@ register.json
 search.json
 body.json
 ask*.json
+logs/
+server/logs/

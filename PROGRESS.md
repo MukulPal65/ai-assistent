@@ -1,6 +1,6 @@
 # Project Progress: Trustworthy AI Study Assistant
 
-Last updated: December 5, 2026 (end of Day 7)
+Last updated: December 10, 2026 (Day 9 — Milestones 1, 2 & 3)
 
 ## What we are building
 
@@ -32,7 +32,23 @@ Planned features: cited answers, honest refusals, Learn mode (quizzes and flashc
 | Chat answers from the user's notes, with sources shown under each answer | Done |
 | "Not in my notes" refusal below a similarity threshold (`MIN_SCORE = 0.5`) | Done |
 | Guard against empty replies such as "[1] [2] [3]" (one retry, then a plain message) | Done |
-| Evaluation script (`experiments/eval_run.py`) and four graded runs | Done |
+| Evaluation script (`experiments/eval_run.py`, `eval_run2.py`) and v1–v5 runs | Done |
+| Server-side citation checker (`server/utils/citations.js`) | Done |
+| Rate limiting on auth and chat (`server/middleware/rateLimit.js`) | Done |
+| Account and all user-data deletion (`DELETE /api/auth/account`) | Done |
+| Stop and Regenerate controls in chat UI (`client/src/App.jsx`) | Done |
+| Warning text under notes answers (`NFR-9`) | Done |
+| Persistent JSONL chat logging (`server/utils/logger.js`, ignored by Git) | Done |
+| Chunk-size × threshold sweep script (`experiments/sweep.py`) | Done |
+| Hostile `.txt` prompt-injection fixture + runner (`experiments/hostile_notes.txt`) | Done |
+| Multi-subject 25-question starter set (`experiments/notes_os.txt`, `questions_25.json`) | Done |
+| PDF upload and text extraction (`server/routes/notes.js`, `pdf-parse`) | Done |
+| Answer / Learn mode switch (`client/src/App.jsx`) | Done |
+| Learn mode quizzes, flashcards, and per-topic saved results (`/api/learn/*`, `QuizResult`) | Done |
+| Learn mode generation eval script (`experiments/learn_eval.py`) | Done |
+| Relevance check (`checkRelevance` in `server/utils/answer.js`, FR-27) | Done |
+| Meaning-reversal / contradiction check (`hasPolarityConflict` in `server/utils/citations.js`, FR-28) | Done |
+| Weak-topic memory from quizzes & chat, full view/edit/delete/toggle & influence badge (`/api/memory`, FR-33–FR-35) | Done |
 
 ## Evaluation results (DBMS study notes, 8 answerable and 4 unanswerable questions)
 
@@ -62,11 +78,9 @@ Findings:
 
 ## What is NOT done yet
 
-- A citation checker in code (planned for Day 8, described below)
-- PDF upload
-- Quizzes and flashcards (Learn mode)
-- Student memory (weak topics)
-- A larger evaluation set (100 or more questions) and repeated runs per question
+- Live runs against Ollama + MongoDB Atlas (`sweep.py`, `test_prompt_injection.py`, `learn_eval.py`, and Milestone 3 v6 evaluation)
+- Completing the 100-question evaluation set (25 starter questions created) and student testing (`NFR-6`)
+- Password reset by email (`FR-6`, if a free email provider is chosen)
 - Deployment
 
 ## Project layout

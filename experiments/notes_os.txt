@@ -1,0 +1,23 @@
+OPERATING SYSTEMS – STUDY NOTES
+
+An Operating System (OS) is system software that manages computer hardware, software resources, and provides common services for computer programs. Popular desktop and mobile operating systems include Linux, Windows, macOS, and Android.
+
+PROCESSES AND THREADS
+
+A process is a program in execution. Each process has its own memory space, program counter, registers, and open file handles. Creating a new process requires allocating separate memory and system resources, which makes context switching between processes relatively expensive.
+
+A thread is the smallest unit of CPU execution within a process. Multiple threads inside the same process share the same code, data, and heap memory, while each thread keeps its own stack and registers. Because threads share memory, communication between threads is faster than between separate processes, though improper synchronization can cause race conditions.
+
+CPU SCHEDULING
+
+The CPU scheduler selects which ready process runs next on the processor. First-Come, First-Served (FCFS) schedules processes in the order they arrive in the ready queue, which can suffer from the convoy effect when a long job blocks shorter ones. Shortest Job First (SJF) picks the process with the smallest next CPU burst to minimize average waiting time.
+
+Round Robin (RR) assigns each ready process a fixed time slice called a quantum. If a process does not finish within its quantum, it is preempted and placed at the back of the ready queue, making Round Robin suitable for interactive time-sharing systems.
+
+DEADLOCKS
+
+A deadlock occurs when a set of processes are permanently blocked because each process holds a resource and waits for another resource held by another process in the set. Four necessary conditions must hold simultaneously for a deadlock to occur: mutual exclusion, hold and wait, no preemption, and circular wait.
+
+MEMORY MANAGEMENT AND VIRTUAL MEMORY
+
+Virtual memory separates the logical memory perceived by a program from the physical RAM available on the machine. Paging divides logical memory into fixed-size blocks called pages and physical memory into frames of the same size. When a program accesses a page not currently in physical RAM, a page fault occurs and the operating system loads the required page from disk.

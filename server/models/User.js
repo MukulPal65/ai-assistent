@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     passwordHash: { type: String, required: true },
+    memoryEnabled: { type: Boolean, default: true },
   },
   { timestamps: true }
 );

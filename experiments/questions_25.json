@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "subject": "DBMS",
+    "q": "What is a DBMS?",
+    "in_notes": true,
+    "expected_answer": "Software that allows users to create, store, organize, manage, retrieve, and modify data efficiently."
+  },
+  {
+    "id": 2,
+    "subject": "DBMS",
+    "q": "Give examples of DBMS software.",
+    "in_notes": true,
+    "expected_answer": "MySQL, Oracle Database, PostgreSQL, Microsoft SQL Server, and MongoDB."
+  },
+  {
+    "id": 3,
+    "subject": "DBMS",
+    "q": "What are the components of a DBMS?",
+    "in_notes": true,
+    "expected_answer": "Hardware, software, data, procedures, and database users."
+  },
+  {
+    "id": 4,
+    "subject": "DBMS",
+    "q": "What is data redundancy?",
+    "in_notes": true,
+    "expected_answer": "When the same information is stored in multiple locations."
+  },
+  {
+    "id": 5,
+    "subject": "DBMS",
+    "q": "Which database models are there?",
+    "in_notes": true,
+    "expected_answer": "Hierarchical, network, relational, and object-oriented models."
+  },
+  {
+    "id": 6,
+    "subject": "DBMS",
+    "q": "What does SQL stand for?",
+    "in_notes": true,
+    "expected_answer": "Structured Query Language."
+  },
+  {
+    "id": 7,
+    "subject": "DBMS",
+    "q": "What are the categories of SQL commands?",
+    "in_notes": true,
+    "expected_answer": "Data Definition Language, Data Manipulation Language, Data Control Language, and Transaction Control Language."
+  },
+  {
+    "id": 8,
+    "subject": "DBMS",
+    "q": "How does a DBMS provide data security?",
+    "in_notes": true,
+    "expected_answer": "Database administrators can assign different permissions to users so only authorized individuals can access or modify particular information."
+  },
+  {
+    "id": 9,
+    "subject": "DBMS",
+    "q": "What is normalization?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 10,
+    "subject": "DBMS",
+    "q": "Explain the ACID properties.",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 11,
+    "subject": "DBMS",
+    "q": "Who invented the relational model?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 12,
+    "subject": "DBMS",
+    "q": "What is a foreign key?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 13,
+    "subject": "DBMS",
+    "q": "What is SQL injection?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 14,
+    "subject": "OS",
+    "q": "What is an Operating System?",
+    "in_notes": true,
+    "expected_answer": "System software that manages computer hardware and software resources and provides common services for computer programs."
+  },
+  {
+    "id": 15,
+    "subject": "OS",
+    "q": "What is the difference between a process and a thread?",
+    "in_notes": true,
+    "expected_answer": "A process has its own memory space, while multiple threads inside the same process share code, data, and heap memory and keep separate stacks and registers."
+  },
+  {
+    "id": 16,
+    "subject": "OS",
+    "q": "Why is thread communication faster than process communication?",
+    "in_notes": true,
+    "expected_answer": "Because threads within the same process share memory."
+  },
+  {
+    "id": 17,
+    "subject": "OS",
+    "q": "What is the convoy effect in CPU scheduling?",
+    "in_notes": true,
+    "expected_answer": "In FCFS scheduling, a long job blocks shorter jobs behind it in the ready queue."
+  },
+  {
+    "id": 18,
+    "subject": "OS",
+    "q": "How does Round Robin scheduling work?",
+    "in_notes": true,
+    "expected_answer": "It assigns each ready process a fixed time slice called a quantum and preempts processes that do not finish within the quantum back to the end of the ready queue."
+  },
+  {
+    "id": 19,
+    "subject": "OS",
+    "q": "What are the four necessary conditions for a deadlock?",
+    "in_notes": true,
+    "expected_answer": "Mutual exclusion, hold and wait, no preemption, and circular wait."
+  },
+  {
+    "id": 20,
+    "subject": "OS",
+    "q": "What happens during a page fault?",
+    "in_notes": true,
+    "expected_answer": "When a program accesses a page not in physical RAM, the operating system loads the required page from disk."
+  },
+  {
+    "id": 21,
+    "subject": "OS",
+    "q": "What is Banker's algorithm?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 22,
+    "subject": "OS",
+    "q": "What is Belady's anomaly?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 23,
+    "subject": "OS",
+    "q": "What is a semaphore?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 24,
+    "subject": "OS",
+    "q": "Explain thrashing in virtual memory.",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  },
+  {
+    "id": 25,
+    "subject": "OS",
+    "q": "What is a microkernel architecture?",
+    "in_notes": false,
+    "expected_answer": "Not in my notes."
+  }
+]

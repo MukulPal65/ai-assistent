@@ -38,3 +38,49 @@
 .notesToggle { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; }
 .sources { margin-top: 8px; padding-top: 6px; border-top: 1px solid #c5d6d3; font-size: 12px; color: #4a5d62; }
 .sourcesLabel { font-weight: bold; margin-bottom: 2px; }
+.warningNote { margin-top: 6px; font-size: 11px; color: #5b6d72; font-style: italic; }
+.deleteAccountBtn { background: transparent; color: #f2a541; border: 1px solid #f2a541; border-radius: 4px; }
+.confirmDelete { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.confirmActions { display: flex; gap: 6px; }
+.confirmActions button { flex: 1; }
+.dangerBtn { background: #c8553d; color: white; border: none; border-radius: 4px; }
+.chatHeader { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.chatHeader h1 { margin: 0; }
+.modeSwitch, .activityTabs { display: flex; gap: 6px; }
+.modeSwitch button, .activityTabs button { padding: 6px 12px; border: 1px solid #0f6e7a; background: white; color: #0b3c49; border-radius: 6px; cursor: pointer; }
+.modeSwitch button.active, .activityTabs button.active { background: #0f6e7a; color: white; }
+.learnPanel { flex: 1; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.learnControls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.learnControls select, .learnControls button { padding: 8px 10px; font-size: 14px; }
+.learnEmpty { padding: 14px; background: #eaf2f1; border-radius: 8px; color: #1b2b2f; }
+.learnError { color: #c8553d; font-size: 14px; }
+.quizList { display: flex; flex-direction: column; gap: 12px; }
+.quizCard { background: #eaf2f1; padding: 12px 14px; border-radius: 10px; }
+.quizQ { font-weight: bold; margin-bottom: 8px; }
+.quizOpts { display: flex; flex-direction: column; gap: 6px; }
+.quizOpt { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.quizOpt.right { background: #d4edda; }
+.quizOpt.wrong { background: #f8d7da; }
+.quizFooter { display: flex; align-items: center; gap: 12px; }
+.quizFooter button, .flashNav button { padding: 8px 14px; cursor: pointer; }
+.quizScore { font-weight: bold; font-size: 16px; color: #0b3c49; }
+.flashcardArea { display: flex; flex-direction: column; gap: 10px; }
+.flashMeta { font-size: 13px; color: #4a5d62; }
+.flashcard { background: #eaf2f1; border: 1px solid #c5d6d3; border-radius: 12px; padding: 20px; cursor: pointer; min-height: 120px; }
+.flashSide { font-size: 12px; text-transform: uppercase; color: #0f6e7a; margin-bottom: 6px; }
+.flashText { font-size: 17px; color: #1b2b2f; }
+.flashNav { display: flex; gap: 8px; }
+.topicStats { margin-top: 8px; border-top: 1px solid #c5d6d3; padding-top: 10px; }
+.topicStats table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+.topicStats th, .topicStats td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eaf2f1; }
+.memoryBadge { margin-top: 6px; font-size: 11px; color: #0f6e7a; font-weight: bold; }
+.memoryPanel { flex: 1; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.memoryForm, .memoryEdit { display: flex; gap: 8px; flex-wrap: wrap; }
+.memoryForm input, .memoryEdit input { flex: 1; min-width: 140px; padding: 8px; }
+.memoryForm button, .memoryEdit button, .memoryActions button { padding: 6px 12px; cursor: pointer; }
+.memoryList { display: flex; flex-direction: column; gap: 8px; }
+.memoryItem { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #eaf2f1; padding: 10px 12px; border-radius: 8px; }
+.memoryMain { flex: 1; }
+.memorySource { margin-left: 8px; font-size: 11px; color: #4a5d62; background: #d6e6e4; padding: 2px 6px; border-radius: 4px; }
+.memoryNote { font-size: 13px; color: #4a5d62; margin-top: 2px; }
+.memoryActions { display: flex; gap: 6px; }

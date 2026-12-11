@@ -14,7 +14,9 @@ const messageSchema = new mongoose.Schema(
   {
     role: { type: String, enum: ["user", "assistant"], required: true },
     content: { type: String, required: true },
+    useNotes: Boolean,
     sources: [sourceSchema],
+    memoryUsed: [String],
   },
   { timestamps: true }
 );

@@ -1,14 +1,15 @@
 const express = require("express");
 const multer = require("multer");
+const pdfParse = require("pdf-parse/lib/pdf-parse");
 const auth = require("../middleware/auth");
 const Note = require("../models/Note");
-const Chunk = require("../models/Chunk");
+const Chunk = require("../models/chunk");
 const { chunkText, embed, embedInBatches, cosine } = require("../utils/rag");
 
 const router = express.Router();
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 1024 * 1024 },
+  limits: { fileSize: 5 * 1024 * 1024 },
 });
 
 function uploadFile(req, res, next) {
@@ -16,12 +17,23 @@ function uploadFile(req, res, next) {
     if (err) {
       const msg =
         err.code === "LIMIT_FILE_SIZE"
-          ? "File too large (max 1 MB)"
+          ? "File too large (max 5 MB)"
           : "Upload failed";
       return res.status(400).json({ error: msg });
     }
     next();
   });
+}
+
+async function extractText(file) {
+  if (/\.pdf$/i.test(file.originalname)) {
+    const parsed = await pdfParse(file.buffer);
+    return (parsed.text || "")
+      .replace(/\r\n/g, "\n")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n");
+  }
+  return file.buffer.toString("utf-8");
 }
 
 router.use(auth);
@@ -37,19 +49,31 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Upload a .txt or .md file: chunk it, embed it, store it
+// Upload a .txt, .md, or .pdf file: extract text, chunk it, embed it, store it
 router.post("/", uploadFile, async (req, res) => {
   const file = req.file;
   if (!file) return res.status(400).json({ error: "No file uploaded" });
-  if (!/\.(txt|md)$/i.test(file.originalname)) {
-    return res.status(400).json({ error: "Only .txt and .md files for now" });
+  if (!/\.(txt|md|pdf)$/i.test(file.originalname)) {
+    return res.status(400).json({ error: "Only .txt, .md, and .pdf files are supported" });
   }
-  const text = file.buffer.toString("utf-8");
-  if (!text.trim()) return res.status(400).json({ error: "File is empty" });
+
+  let text;
+  try {
+    text = await extractText(file);
+  } catch (err) {
+    console.error("Text extraction error:", err.message);
+    return res.status(400).json({ error: "Could not read text from that file" });
+  }
+  if (!text.trim()) {
+    const msg = /\.pdf$/i.test(file.originalname)
+      ? "No selectable text found in PDF (scanned PDFs are not supported yet)"
+      : "File is empty";
+    return res.status(400).json({ error: msg });
+  }
 
   const pieces = chunkText(text);
   if (pieces.length > 200) {
-    return res.status(400).json({ error: "File too long for now" });
+    return res.status(400).json({ error: "File too long (max 200 chunks)" });
   }
 
   let note;
