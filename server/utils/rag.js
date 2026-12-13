@@ -1,5 +1,5 @@
 const OLLAMA = "http://localhost:11434";
-const DEFAULT_CHUNK_MAX_LEN = Number(process.env.CHUNK_MAX_LEN || 800);
+const DEFAULT_CHUNK_MAX_LEN = Number(process.env.CHUNK_MAX_LEN || 450);
 
 function chunkText(text, maxLen = DEFAULT_CHUNK_MAX_LEN) {
   // 1. paragraphs (split on blank lines), keeping their start offsets
