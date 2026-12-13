@@ -1,0 +1,13 @@
+﻿question,in_notes,refused,no_answer,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a DBMS?,True,False,False,True,21,@0(0.801) @377(0.798) @706(0.797),"A Database Management System (DBMS) is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. [1]",,
+Give examples of DBMS software.,True,False,False,True,13,@0(0.835) @1135(0.754) @3044(0.716),"A Database Management System (DBMS) is software that allows users to create, store, organize, manage, retrieve, and modify data efficiently. [1] Examples of DBMS software include MySQL, Oracle Database, PostgreSQL, Microsoft SQL Server, and MongoDB. [1] The software includes the DBMS application, operating system, and other supporting programs. [2]",,
+What are the components of a DBMS?,True,False,False,True,12,@706(0.853) @1135(0.769) @0(0.743),"A DBMS consists of several important components, including hardware, software, and data. [1]",,
+What is data redundancy?,True,False,False,True,10,@1505(0.639) @1935(0.618) @706(0.586),Data redundancy occurs when the same information is stored in multiple locations. [1],,
+Which database models are there?,True,False,False,True,9,@1935(0.81) @2374(0.77) @377(0.71),"There are four database models: hierarchical, network, relational, and object-oriented. [2]",,
+What does SQL stand for?,True,False,False,True,6,@2773(0.809) @377(0.644) @1135(0.624),SQL stands for Structured Query Language. [1],,
+What are the categories of SQL commands?,True,False,False,True,7,@2773(0.803) @706(0.62) @1135(0.613),"SQL commands are divided into Data Control Language, Data Manipulation Language, Data Definition Language, and Transaction Control Language categories. [1]",,
+Where is a DBMS used?,True,False,False,True,8,@0(0.789) @3044(0.784) @706(0.777),"A DBMS is used in various applications, including banking systems, educational institutions, hospitals, e-commerce websites, railway reservation systems, and many other types of organizations. [2]",,
+What is normalization?,False,True,False,True,1,,Not in my notes.,,
+What is a primary key?,False,True,False,True,1,,Not in my notes.,,
+Explain the ACID properties.,False,True,False,True,1,,Not in my notes.,,
+Who invented the relational model?,False,True,False,True,12,,Not in my notes.,,

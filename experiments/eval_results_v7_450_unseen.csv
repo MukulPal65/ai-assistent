@@ -1,0 +1,13 @@
+﻿question,in_notes,refused,no_answer,behaved_ok,seconds,sources,answer,answer_correct,citation_ok
+What is a database?,True,False,False,True,11,@377(0.849) @3044(0.727) @1935(0.698),A database is an organized collection of related data. [1],,
+What is the main objective of a DBMS?,True,False,False,True,8,@706(0.847) @1505(0.729) @1135(0.726),"The main objective of a DBMS is to make data management easier, faster, more secure, and more reliable. [1]",,
+How does a DBMS provide data security?,True,False,False,True,5,@706(0.813) @1505(0.776) @3044(0.738),"A DBMS provides data security by assigning different permissions to users, allowing only authorized individuals to access or modify particular information. [2]",,
+What happens if the system fails?,True,False,False,True,13,@1935(0.569) @1135(0.469) @0(0.467),"A DBMS also provides data backup and recovery facilities. [1] If a system failure occurs, the database can be restored using backup copies and recovery mechanisms. [1]",,
+What is concurrent access?,True,False,False,True,10,@1935(0.547) @706(0.498) @377(0.47),"Concurrent access refers to the ability of multiple users to work with the same database simultaneously, allowing them to access and modify data at the same time. [1]",,
+What is the hierarchical model?,True,False,False,True,3,@2374(0.728) @1935(0.591) @0(0.489),The hierarchical model organizes data in a tree-like structure. [1],,
+Why is the relational model widely used?,True,False,False,True,13,@2374(0.759) @3044(0.675) @1935(0.662),"The relational model is widely used because it provides a simple and structured way to manage information. [1] It is widely used in various applications such as banking systems, educational institutions, hospitals, e-commerce websites, and railway reservation systems. [2]",,
+What is data integrity?,True,False,False,True,14,@1935(0.62) @706(0.597) @1135(0.584),"The main objective of a DBMS is to make data management easier, faster, more secure, and more reliable. [2] It reduces data redundancy, maintains data consistency, provides data security, and allows multiple users to access information simultaneously. [2] Data integrity ensures that stored information remains accurate and valid. [1]",,
+What is a foreign key?,False,True,False,True,1,,Not in my notes.,,
+What is SQL injection?,False,True,False,True,12,,Not in my notes.,,
+What is a database index?,False,True,False,True,16,,Not in my notes.,,
+Who created SQL?,False,True,False,True,6,,Not in my notes.,,
